@@ -1,0 +1,10 @@
+python-dotenv~=1.0.1
+requests~=2.32.3
+slack-bolt~=1.28.0
+slack-sdk~=3.42.0
+psycopg[binary]~=3.2.3
+Flask~=3.0.3
+Flask-SocketIO~=5.3.6
+flask-cors~=4.0.1
+schedule~=1.2.1
+pytz~=2024.2
