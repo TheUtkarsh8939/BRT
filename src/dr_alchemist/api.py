@@ -160,7 +160,7 @@ def bridge_close_ticket():
         db.save_message(
             ticket_id,
             "BOT",
-            "The Great Alchemizer",
+            "Beest Review Team",
             None,
             f"ticket #{ticket_id} closed by {staff_name}",
             True,
@@ -213,7 +213,7 @@ def ticket_assigned():
             db.save_message(
                 ticket_id,
                 "BOT",
-                "The Great Alchemizer",
+                "Beest Review Team",
                 None,
                 f"ticket #{ticket_id} assigned to {names}",
                 True,
@@ -230,7 +230,7 @@ def ticket_assigned():
             db.save_message(
                 ticket_id,
                 "BOT",
-                "The Great Alchemizer",
+                "Beest Review Team",
                 None,
                 f"{names} unassigned from ticket #{ticket_id}",
                 True,

@@ -10,7 +10,7 @@ class AppConfig:
     reminder_channel_id: Optional[str]
     meta_channel_id: Optional[str]
     admins: List[str]
-    alchemizers: List[str]
+    reviewers: List[str]
     open_ticket_reaction: str
     closed_ticket_reaction: str
     relay_user_reaction: str
@@ -49,7 +49,7 @@ def load_config() -> AppConfig:
 
     admins = _parse_list(raw.get("admins"))
 
-    alchemizers = _parse_list(raw.get("alchemizers"))
+    reviewers = _parse_list(raw.get("reviewers"))
 
     open_ticket_reaction = (
         (raw.get("open_ticket_reaction") or "").strip() or "large_green_circle"
@@ -77,11 +77,11 @@ def load_config() -> AppConfig:
 
     dm_ack_message = raw.get(
         "dm_ack_message",
-        "Thanks for contacting The Great Alchemizer! A team member will reply here.",
+        "Thanks for contacting Beest Review Team! A team member will reply here.",
     )
     closed_message = raw.get(
         "closed_message",
-        "This ticket is closed. If you need more help, start a new DM with The Great Alchemizer.",
+        "This ticket is closed. If you need more help, start a new DM with Beest Review Team.",
     )
     resolve_message_user = raw.get(
         "resolve_message_user",
@@ -105,7 +105,7 @@ def load_config() -> AppConfig:
         reminder_channel_id=reminder_channel_id,
         meta_channel_id=meta_channel_id,
         admins=admins,
-        alchemizers=alchemizers,
+        reviewers=reviewers,
         open_ticket_reaction=open_ticket_reaction,
         closed_ticket_reaction=closed_ticket_reaction,
         relay_user_reaction=relay_user_reaction,

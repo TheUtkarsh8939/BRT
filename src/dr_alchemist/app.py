@@ -176,12 +176,12 @@ def resolve_ticket(ack, body, client):
             thread_ts=ticket["userThreadTs"],
             text="Feedback form!",
             blocks=msg_blocks.feedback_message(json.dumps(ticket_id)),
-            username="The Great Alchemizer Feedback",
+            username="Beest Review Team Feedback",
         )
         db.save_message(
             ticket_id,
             "BOT",
-            "The Great Alchemizer",
+            "Beest Review Team",
             None,
             f"ticket closed by <@{user_id}>",
             True,
@@ -230,12 +230,12 @@ def resolve_ticket(ack, body, client):
             thread_ts=ticket["userThreadTs"],
             text="Feedback form!",
             blocks=msg_blocks.feedback_message(json.dumps(ticket_id)),
-            username="The Great Alchemizer Feedback",
+            username="Beest Review Team Feedback",
         )
         db.save_message(
             ticket_id,
             "BOT",
-            "The Great Alchemizer",
+            "Beest Review Team",
             None,
             f"ticket closed by <@{user_id}>",
             True,
@@ -366,7 +366,7 @@ def rating_form(ack, view):
     cache.save_feedback(ticket_id, rating, comment)
 
 
-@slack_app.command("/metaalchemizer")
+@slack_app.command("/metabrt")
 def meta_us(ack, client, respond, body):
     ack()
     user_id = body["user_id"]
@@ -375,15 +375,15 @@ def meta_us(ack, client, respond, body):
         meta_resp = client.chat_postMessage(
             channel=helpers.get_meta_channel(),
             blocks=msg_blocks.meta_message_blocks(text, user_id),
-            text="The Great Alchemizer Meta",
-            username="The Great Alchemizer Meta",
+            text="Beest Review Team Meta",
+            username="Beest Review Team Meta",
         )
         meta_ts = meta_resp["ts"]
         vote_resp = client.chat_postMessage(
             channel=helpers.get_meta_channel(),
             blocks=msg_blocks.meta_votes_message(0, meta_ts),
             text="Vote on this meta",
-            username="The Great Alchemizer Meta",
+            username="Beest Review Team Meta",
             thread_ts=meta_ts,
         )
         cache.save_meta(text, meta_ts, vote_resp["ts"])
@@ -391,7 +391,7 @@ def meta_us(ack, client, respond, body):
         respond("You are not staff.")
 
 
-@slack_app.command("/alchemizer-status")
+@slack_app.command("/brt-status")
 def alchemist_status(ack, respond, client):
     ack()
     open_count = db.count_tickets("open")
@@ -428,18 +428,18 @@ def alchemist_status(ack, respond, client):
     respond(summary)
 
 
-@slack_app.command("/alchemizer-help")
+@slack_app.command("/brt-help")
 def alchemist_help(ack, respond):
     ack()
     respond(
-        """The Great Alchemizer usage:
+        """Beest Review Team usage:
 - DM the bot to open a ticket.
 - Staff replies: prefix with ? to send to the user.
 - !resolve or !close to close a ticket.
 - !reopen to reopen a ticket.
 - !<macro> to send a configured macro.
-- /alchemizer-status for open ticket summary.
-- /metaalchemizer to post a meta thread (staff/admin only)."""
+- /brt-status for open ticket summary.
+- /metabrt to post a meta thread (staff/admin only)."""
     )
 
 

@@ -258,12 +258,12 @@ def handle_staff_reply(event):
                 thread_ts=ticket["userThreadTs"],
                 text="Feedback form!",
                 blocks=msg_blocks.feedback_message(json.dumps(ticket["id"])),
-                username="The Great Alchemizer Feedback",
+                username="Beest Review Team Feedback",
             )
             db.save_message(
                 ticket["id"],
                 "BOT",
-                "The Great Alchemizer",
+                "Beest Review Team",
                 None,
                 f"ticket closed by <@{user_id}>",
                 True,
@@ -576,7 +576,7 @@ def edit_message(event):
             db.save_message(
                 ticket["id"],
                 "BOT",
-                "The Great Alchemizer",
+                "Beest Review Team",
                 None,
                 "User deleted the ticket header message.",
                 True,

@@ -1,4 +1,4 @@
-# The Great Alchemizer Setup
+# Beest Review Team Setup
 
 ## 1) Create the Slack App
 1. Go to https://api.slack.com/apps and click Create New App.

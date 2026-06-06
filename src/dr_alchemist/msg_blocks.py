@@ -121,7 +121,7 @@ def aide_message():
             "type": "section",
             "text": {
                 "type": "mrkdwn",
-                "text": "Send a DM to The Great Alchemizer to open a ticket.",
+                "text": "Send a DM to Beest Review Team to open a ticket.",
             },
         },
     ]

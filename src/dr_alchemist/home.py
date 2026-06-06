@@ -14,7 +14,7 @@ def not_user():
                 "type": "header",
                 "text": {
                     "type": "plain_text",
-                    "text": "The Great Alchemizer",
+                    "text": "Beest Review Team",
                     "emoji": True,
                 },
             },
@@ -22,7 +22,7 @@ def not_user():
                 "type": "section",
                 "text": {
                     "type": "mrkdwn",
-                    "text": "DM *The Great Alchemizer* to open a support ticket.",
+                    "text": "DM *Beest Review Team* to open a support ticket.",
                 },
             },
         ],
@@ -37,7 +37,7 @@ def show_home():
                 "type": "header",
                 "text": {
                     "type": "plain_text",
-                    "text": "The Great Alchemizer Home",
+                    "text": "Beest Review Team Home",
                     "emoji": True,
                 },
             },

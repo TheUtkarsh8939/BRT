@@ -21,7 +21,7 @@ ANNOUNCE_META = config.announce_meta
 MACROS = config.macros
 
 ADMINS = set(config.admins)
-ALCHEMIZERS = set(config.alchemizers)
+REVIEWERS = set(config.reviewers)
 
 ACK_MESSAGE = config.dm_ack_message
 CLOSED_MESSAGE = config.closed_message
@@ -39,7 +39,7 @@ ALREADY_CLAIMED = "This ticket is already claimed by <@(user_id)>!"
 TICKET_CLAIMED = "This ticket has been claimed by <@(user_id)>!"
 CANNOT_CLOSE_OWN = "You cannot close your own ticket as staff."
 
-REPLY_DISPLAY_PREFIX = "Alchemizer "
+REPLY_DISPLAY_PREFIX = "Reviewer "
 
 DASH_URL = os.getenv("DASHBOARD_URL", "http://localhost:3000")
 API_KEY = os.getenv("API_KEY", "")

@@ -1,10 +1,10 @@
-# The Great Alchemizer
+# Beest Review Team
 
-The Great Alchemizer is a DM-first Slack support relay bot. Users DM the bot, it opens a thread in a staff channel, and replies are forwarded both ways. AI features are intentionally removed.
+Beest Review Team is a DM-first Slack support relay bot. Users DM the bot, it opens a thread in a staff channel, and replies are forwarded both ways. AI features are intentionally removed.
 
 ## Features
 - DM-based ticket creation with staff-thread relay
-- Staff replies forwarded with role-based display names (e.g., "Alchemizer {display name}")
+- Staff replies forwarded with role-based display names (e.g., "Reviewer {display name}")
 - Ticket resolve and reopen actions
 - Feedback collection
 - Meta posts with voting
@@ -12,7 +12,7 @@ The Great Alchemizer is a DM-first Slack support relay bot. Users DM the bot, it
 - Optional dashboard bridge API via Flask-SocketIO
 
 ## How It Works
-- User sends a DM to The Great Alchemizer.
+- User sends a DM to Beest Review Team.
 - The bot creates a staff-threaded ticket in the staff channel.
 - Staff replies with `?` to forward a response back to the DM thread.
 - Staff actions like `!resolve`, `!reopen`, and macros are handled in the staff thread.
@@ -52,9 +52,9 @@ Required steps:
 - Messages without a prefix stay internal in the staff thread.
 
 ## Slash Commands
-- `/metaalchemizer` - post a meta thread (staff/admin only)
-- `/alchemizer-status` - show open/closed counts and recent open threads
-- `/alchemizer-help` - show quick usage info
+- `/metabrt` - post a meta thread (staff/admin only)
+- `/brt-status` - show open/closed counts and recent open threads
+- `/brt-help` - show quick usage info
 
 ## Configuration
 Copy [config.example.json](config.example.json) to `config.json` and edit:
@@ -62,14 +62,14 @@ Copy [config.example.json](config.example.json) to `config.json` and edit:
 - `staff_channel_id`: required staff channel
 - `reminder_channel_id`: optional daily summary channel
 - `meta_channel_id`: optional meta channel (defaults to staff)
-- `admins`: list of admin Slack IDs (treated as Alchemizers; can close own tickets)
-- `alchemizers`: alchemizer Slack user group IDs (start with `S`)
+- `admins`: list of admin Slack IDs (treated as Reviewers; can close own tickets)
+- `reviewers`: reviewer Slack user group IDs (start with `S`)
 - `open_ticket_reaction`: emoji name for open tickets (default: `large_green_circle`)
 - `closed_ticket_reaction`: emoji name for closed tickets (default: `checks-passed-octicon`)
 - `relay_user_reaction`: emoji name to react on user messages after relay (default: `white_check_mark`)
 - `relay_staff_reaction`: emoji name to react on staff messages after relay (default: `white_check_mark`)
 
-Role precedence: Alchemizer (admins and alchemizers)
+Role precedence: Reviewer (admins and reviewers)
 - `announce_meta`: whether to mention meta updates
 - `macros`: map of macro keys to canned responses (add as many as needed)
 - message strings: `dm_ack_message`, `closed_message`, `resolve_message_user`, `resolve_message_staff`, `message_not_received`, `feedback_message`

@@ -5,7 +5,7 @@ from slack_sdk.errors import SlackApiError
 from . import views
 from .globals import (
     ADMINS,
-    ALCHEMIZERS,
+    REVIEWERS,
     META_CHANNEL,
     STAFF_CHANNEL,
     client,
@@ -64,18 +64,18 @@ def get_user_info(client, user_id):
 
 
 def is_staff(user_id):
-    alchemizers = _resolve_groups()
+    reviewers = _resolve_groups()
     configured = any(
         [
             ADMINS,
-            ALCHEMIZERS,
+            REVIEWERS,
         ]
     )
     if not configured:
         return True
     return (
         is_admin(user_id)
-        or user_id in alchemizers
+        or user_id in reviewers
     )
 
 
@@ -89,11 +89,11 @@ def is_meta_allowed(user_id):
 
 def get_role_label(user_id):
     if is_admin(user_id):
-        return "Alchemizer"
-    alchemizers = _resolve_groups()
-    if user_id in alchemizers:
-        return "Alchemizer"
-    return "Alchemist"
+        return "Reviewer"
+    reviewers = _resolve_groups()
+    if user_id in reviewers:
+        return "Reviewer"
+    return "Reviewer"
 
 
 def format_display_name(user_id, display_name):
@@ -130,7 +130,7 @@ def _get_usergroup_members(group_ids):
 
 
 def _resolve_groups():
-    return _get_usergroup_members(ALCHEMIZERS)
+    return _get_usergroup_members(REVIEWERS)
 
 
 def get_meta_channel():

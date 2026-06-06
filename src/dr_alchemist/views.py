@@ -8,7 +8,7 @@ def edit_message(payload):
         "private_metadata": json.dumps(payload),
         "title": {
             "type": "plain_text",
-            "text": "The Great Alchemizer",
+            "text": "Beest Review Team",
             "emoji": True,
         },
         "submit": {"type": "plain_text", "text": "Edit", "emoji": True},
@@ -28,7 +28,7 @@ def show_unauthorized(access):
     return {
         "title": {
             "type": "plain_text",
-            "text": "The Great Alchemizer",
+            "text": "Beest Review Team",
             "emoji": True,
         },
         "type": "modal",
@@ -66,7 +66,7 @@ def show_rating_form(ticket_id):
         "private_metadata": str(ticket_id),
         "title": {
             "type": "plain_text",
-            "text": "Alchemizer Feedback",
+            "text": "Reviewer Feedback",
             "emoji": True,
         },
         "submit": {"type": "plain_text", "text": "Submit", "emoji": True},

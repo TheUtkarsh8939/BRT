@@ -1,6 +1,6 @@
 {
     "display_information": {
-        "name": "The Great Alchemizer",
+        "name": "Beest Review Team",
         "description": "DM-based support relay bot",
         "background_color": "#d01605"
     },
@@ -11,25 +11,25 @@
             "messages_tab_read_only_enabled": false
         },
         "bot_user": {
-            "display_name": "The Great Alchemizer",
+            "display_name": "Beest Review Team",
             "always_online": true
         },
         "slash_commands": [
             {
-                "command": "/metaalchemizer",
+                "command": "/metabrt",
                 "description": "Create a meta post for staff discussion",
                 "usage_hint": "message",
                 "should_escape": false
             },
             {
-                "command": "/alchemizer-status",
-                "description": "Show current ticket status of The Great Alchemizer.",
+                "command": "/brt-status",
+                "description": "Show current ticket status of Beest Review Team.",
                 "usage_hint": "None",
                 "should_escape": false
             },
             {
-                "command": "/alchemizer-help",
-                "description": "How to use The Great Alchemizer",
+                "command": "/brt-help",
+                "description": "How to use Beest Review Team",
                 "usage_hint": "None",
                 "should_escape": false
             }

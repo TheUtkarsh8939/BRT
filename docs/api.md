@@ -1,4 +1,4 @@
-# The Great Alchemizer API
+# Beest Review Team API
 
 This API powers the optional dashboard bridge and websocket notifications.
 
