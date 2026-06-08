@@ -434,10 +434,12 @@ def handle_user_reply(event):
     _add_reaction(event.get("channel"), event.get("ts"), RELAY_USER_REACTION)
     return True
 
-
+def escape_pings(text):
+    return text.replace("@", "@\u200b")
 def create_ticket(event):
     user_id = event["user"]
     text = event.get("text", "")
+    text = escape_pings(text)
     files = event.get("files", [])
 
     if not text and not files:
